@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>최우빈 — 개인 소개</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F2EE;
+      --ink: #1A1714;
+      --muted: #7A746D;
+      --accent: #6B3A2A;
+      --line: rgba(26,23,20,0.12);
+      --card: #EFEBE5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(245,242,238,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 4rem; max-width: 1100px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      max-width: 100%;
+      padding: 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-text { opacity: 0; animation: fadeUp 0.9s ease 0.2s forwards; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block; width: 2rem; height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 38ch;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: inline-flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border-radius: 3px;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+    .hero-visual {
+      opacity: 0; animation: fadeUp 0.9s ease 0.45s forwards;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .avatar-wrap {
+      position: relative;
+      width: 340px; height: 420px;
+    }
+    .avatar-bg {
+      position: absolute; inset: 0;
+      background: var(--card);
+      border-radius: 4px;
+      transform: rotate(3deg);
+    }
+    .avatar-inner {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #DDD6CC 0%, #C8BFB4 100%);
+      border-radius: 4px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      overflow: hidden;
+    }
+    .avatar-circle {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #B5A898 0%, #8E7F72 100%);
+      border: 4px solid var(--bg);
+    }
+    .avatar-lines { text-align: center; }
+    .avatar-lines strong {
+      display: block; font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem; color: var(--ink); letter-spacing: -0.02em;
+    }
+    .avatar-lines span {
+      font-size: 0.8rem; color: var(--muted); letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .avatar-deco {
+      position: absolute; bottom: 1.5rem; right: 1.5rem;
+      font-size: 4rem; line-height: 1; opacity: 0.08;
+      font-family: 'DM Serif Display', serif;
+      color: var(--ink);
+    }
+
+    /* ── ABOUT ── */
+    #about { border-top: 1px solid var(--line); }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: start;
+    }
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    h2 em { font-style: italic; color: var(--accent); }
+    .about-body { color: var(--muted); font-weight: 300; line-height: 1.9; }
+    .about-body p + p { margin-top: 1rem; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card); border-radius: 4px;
+      padding: 1.75rem;
+      border: 1px solid var(--line);
+    }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem; line-height: 1;
+      color: var(--ink); letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-desc { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── SKILLS ── */
+    #skills { border-top: 1px solid var(--line); background: var(--card); max-width: 100%; }
+    #skills > .skills-inner { max-width: 1100px; margin: 0 auto; }
+    .skills-header { margin-bottom: 3.5rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .skill-group {
+      background: var(--bg); border-radius: 4px;
+      padding: 2rem; border: 1px solid var(--line);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-group:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+    .skill-group-title {
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.25rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      display: inline-block; padding: 0.35rem 0.85rem;
+      background: var(--card); border-radius: 3px;
+      font-size: 0.8rem; color: var(--ink);
+      border: 1px solid var(--line);
+      transition: background 0.2s, color 0.2s;
+    }
+    .tag:hover { background: var(--ink); color: var(--bg); }
+
+
+
+    /* ── CONTACT ── */
+    #contact { border-top: 1px solid var(--line); }
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: start;
+    }
+    .contact-info p { color: var(--muted); font-weight: 300; line-height: 1.9; margin-bottom: 2.5rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none; color: var(--ink);
+      font-size: 0.9rem; padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link-icon {
+      width: 2rem; height: 2rem; border-radius: 50%;
+      background: var(--card); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .form-input, .form-textarea {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 3px; padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      color: var(--ink); outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+    .form-textarea { min-height: 130px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 100%;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      #hero { padding: 0 1.5rem; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid,
+      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 0.75rem; text-align: center; padding: 2rem 1.5rem; }
+    }
+    @media (max-width: 520px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">우빈</a>
+    <ul class="nav-links">
+      <li><a href="#about">소개</a></li>
+      <li><a href="#program">프로그램</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>안녕하세요,<br>저는 <em>우빈</em> 입니다</h1>
+        <p class="hero-desc">
+          노베이스에서 저만의 공부법으로 1년 만에 의대에 합격하였습니다.
+          어떤 학생이든 저처럼 만들어줄 수 있다는 확신이 있습니다.
+        </p>
+        <div class="hero-cta">
+          <a href="#program" class="btn btn-primary">프로그램 보기</a>
+          <a href="https://www.latpeed.com/products/Dnhu7" target="_blank" class="btn btn-outline">수능의 모든 것</a>
+          <a href="https://open.kakao.com/o/gd0XGoMh" target="_blank" class="btn btn-outline">우빈의 공부소통방</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div>
+        <p class="section-label" style="font-size: 1.5rem; letter-spacing: 0.05em;">About Me</p>
+      </div>
+      <div>
+        <div class="about-body">
+          <p>
+            저는 원래부터 공부를 잘하는 학생이 아니었습니다. 국어는 아무리 공부해도 고정 4등급, 수학은 2-3등급의 벽을 넘지 못했습니다. 고3, 당시 제 수능 성적표에 1등급은 한국사밖에 있지 않았습니다.
+          </p>
+          <p>
+            하지만 1년 동안 재수를 하며 그 누구보다 큰 폭으로 성장을 이어나갔습니다. 당해 6월 모의고사에서는 2등급 초반이었던 국어를 제외한 모든 과목에서 백분위 99를 받았고, 이후의 사설 모의고사, 9월 모의고사, 그리고 수능까지, 모두 전과목에서 백분위 98-99 밑으로는 받아본 적이 없습니다.
+          </p>
+          <p>
+            다른 시험들은 저는 잘 모르겠습니다. 하지만 적어도 수능은 머리싸움이 아닌, 습관과 방향성의 싸움입니다. 제 학생들을 저처럼 만들어 줄 확신이 있습니다.
+          </p>
+          <p>
+            26학년도에 처음으로 학생들을 지도하였습니다. 하지만 첫 해부터 중하위권 학생들을 경희대 의대, 서울대, 연세대 등에 합격시켰습니다.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- PROGRAM -->
+  <section id="program">
+    <div>
+      <p class="section-label" style="font-size: 1.5rem; letter-spacing: 0.05em; margin-bottom: 2rem;">Program</p>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+        <div class="stat-card" style="padding: 2.5rem;">
+          <div style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;">Program 01</div>
+          <div style="font-family: 'DM Serif Display', serif; font-size: 1.4rem; margin-bottom: 1rem; letter-spacing: -0.02em;">수능의 모든 것</div>
+          <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.8;">수능의 모든 것을 담은 저만의 책입니다. 공개적으로 말하기 힘든 것들, 수능의 숨겨진/사소한 모든 것들을 담아냈습니다. 뻔한 내용이었다면 만들 생각도 하지 않았을 겁니다.</p>
+        </div>
+        <div class="stat-card" style="padding: 2.5rem;">
+          <div style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;">Program 02</div>
+          <div style="font-family: 'DM Serif Display', serif; font-size: 1.4rem; margin-bottom: 1rem; letter-spacing: -0.02em;">소수정예 학습코칭 <span style="font-size: 0.9rem;">- 마감</span></div>
+          <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.8;">공부에 있어서 모든 방향을 제시해드립니다. 극한의 개인화를 통한, 장기적으로 성적을 끌어올리는 올바른 공부 습관과 루틴을 함께 만들어 나갑니다.</p>
+        </div>
+        <div class="stat-card" style="padding: 2.5rem;">
+          <div style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;">Program 03</div>
+          <div style="font-family: 'DM Serif Display', serif; font-size: 1.4rem; margin-bottom: 1rem; letter-spacing: -0.02em;">수능 만점자 컨설팅 <span style="font-size: 0.9rem;">- 마감</span></div>
+          <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.8;">수능 만점, 대치동 입시설명회, 메가스터디 컨텐츠 회의팀 경력 선생님의 머릿속을 우빈쌤과 함께 낱낱이 파헤칩니다.</p>
+        </div>
+        <div class="stat-card" style="padding: 2.5rem;">
+          <div style="font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;">Program 04</div>
+          <div style="font-family: 'DM Serif Display', serif; font-size: 1.4rem; margin-bottom: 1rem; letter-spacing: -0.02em;">수능 국어 완전 정복 <span style="font-size: 0.9rem;">- 마감</span></div>
+          <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.8;">솔직하게 저보다 국어 쉽게 푸는 사람 못 봤습니다.. 제가 직접 수능 국어 어떻게 풀어야되는지 알려드릴게요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINKS -->
+  <section id="links" style="border-top: 1px solid var(--line);">
+    <p class="section-label" style="font-size: 1.5rem; letter-spacing: 0.05em; margin-bottom: 2rem;">Link</p>
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+      <a href="https://www.latpeed.com/products/Dnhu7" target="_blank" class="btn btn-outline" style="font-size: 1rem; padding: 1rem 2.5rem;">수능의 모든 것</a>
+      <a href="https://open.kakao.com/o/gd0XGoMh" target="_blank" class="btn btn-outline" style="font-size: 1rem; padding: 1rem 2.5rem;">우빈의 공부소통방</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 최우빈. 모든 권리 보유.</span>
+    <span>디자인 &amp; 개발 — 직접 제작</span>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type=submit]');
+      btn.textContent = '전송�
